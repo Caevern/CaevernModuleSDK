@@ -38,7 +38,7 @@ unsafe extern "C" {
     #[link_name = "get_element_by_name"]
     fn game_get_element_by_name(name_ptr: u32, name_len: u32) -> u32;
     #[link_name = "get_tags"]
-    pub fn game_get_tags(object_id: u32, buffer_ptr: u32, buffer_len: u32) -> u32;
+    fn game_get_tags(object_id: u32, buffer_ptr: u32, buffer_len: u32) -> u32;
 }
 
 pub fn get_time() -> u32 {
@@ -140,4 +140,8 @@ pub fn set_position(object_id: usize, x: f32, y: f32, z: f32) {
     unsafe {
         game_set_position(object_id as u32, x, y, z);
     }
+}
+
+pub fn get_tags(object_id: u32, buffer_ptr: u32, buffer_len: u32) -> u32 {
+    unsafe { game_get_tags(object_id, buffer_ptr, buffer_len) }
 }
