@@ -37,6 +37,8 @@ unsafe extern "C" {
 
     #[link_name = "get_element_by_name"]
     fn game_get_element_by_name(name_ptr: u32, name_len: u32) -> u32;
+    #[link_name = "get_tags"]
+    pub fn game_get_tags(object_id: u32, buffer_ptr: u32, buffer_len: u32) -> u32;
 }
 
 pub fn get_time() -> u32 {
