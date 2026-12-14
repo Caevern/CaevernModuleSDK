@@ -39,6 +39,20 @@ unsafe extern "C" {
     fn game_get_element_by_name(name_ptr: u32, name_len: u32) -> u32;
     #[link_name = "get_tags"]
     fn game_get_tags(object_id: u32, buffer_ptr: u32, buffer_len: u32) -> u32;
+
+    #[link_name = "set_image"]
+    fn game_set_image(object_id: u32, texture_ptr: u32, texture_len: u32);
+    #[link_name = "capture_scene"]
+    fn game_capture_scene(
+        key_ptr: u32,
+        key_len: u32,
+        px: f32,
+        py: f32,
+        pz: f32,
+        rx: f32,
+        ry: f32,
+        rz: f32,
+    );
 }
 
 pub fn get_time() -> u32 {
@@ -144,4 +158,28 @@ pub fn set_position(object_id: usize, x: f32, y: f32, z: f32) {
 
 pub fn get_tags(object_id: u32, buffer_ptr: u32, buffer_len: u32) -> u32 {
     unsafe { game_get_tags(object_id, buffer_ptr, buffer_len) }
+}
+
+pub fn set_image(object_id: usize, texture_key: String) {
+    unsafe {
+        game_set_image(
+            object_id as u32,
+            texture_key.as_ptr() as u32,
+            texture_key.len() as u32,
+        );
+    }
+}
+pub fn capture_scene(key: String, px: f32, py: f32, pz: f32, rx: f32, ry: f32, rz: f32) {
+    unsafe {
+        game_capture_scene(
+            key.as_ptr() as u32,
+            key.len() as u32,
+            px,
+            py,
+            pz,
+            rx,
+            ry,
+            rz,
+        );
+    }
 }
